@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=68]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "access-review-toolkit"
+dynamic = ["version"]
+description = "Automate user access reviews and produce audit ready evidence mapped to NIST 800-53, HIPAA and SOX."
+readme = "README.md"
+requires-pythin = ">=3.11"
+license = "MIT"
+authors = [{ name = "Caleb Covington" }]
+keywords = ["iam", "iga", "access-review", "nist-800-53", "hipaa", "sox", "security"]
