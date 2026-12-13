@@ -1,4 +1,5 @@
 """Flag accounts that need a reviewer. Reads the database and never changes it."""
+import argparse
 import sqlite3
 import sys
 from pathlib import Path
@@ -108,6 +109,48 @@ def find_no_owner(db_path):
     return sorted(flagged, key=lambda item: (item["source_system"], item["line"]))
 
 
+# Every account that isn't disabled, with days since its last login
+ACTIVE = """
+SELECT a.source_system, a.line, a.account, a.problems,
+       CAST(julianday(l.export_date) - julianday(a.last_login) AS INTEGER) AS idle_days,
+       EXISTS (SELECT 1 FROM people p
+               WHERE a.employee_id != '' AND p.status = 'leave'
+                 AND p.employee_id = a.employee_id COLLATE NOCASE) AS on_leave
+FROM accounts a
+JOIN loads l ON l.source_system = a.source_system
+WHERE a.status != 'disabled'
+ORDER BY a.source_system, a.line
+"""
+
+
+def find_unused(db_path, limit_days):
+    """Return (accounts idle past the limit, accounts whose date can't be used)."""
+    connection = open_read_only(db_path)
+    try:
+        if not connection.execute("SELECT 1 FROM accounts LIMIT 1").fetchone():
+            raise CheckError("No accounts loaded, so use cannot be checked")
+        rows = connection.execute(ACTIVE).fetchall()
+    finally:
+        connection.close()
+
+    flagged, unchecked = [], []
+    for row in rows:
+        days = row["idle_days"]  # measured to the export date, so reruns match
+        if days is None and "no last_login" in row["problems"]:
+            reason = "no login on record"
+        elif days is None or days < 0:
+            unchecked.append(finding(row, row["problems"]))
+            continue
+        elif days > limit_days:
+            reason = f"no login for {days} days (limit {limit_days})"
+        else:
+            continue
+        if row["on_leave"]:
+            reason += "; employee is on leave"
+        flagged.append({**finding(row, reason), "control": "AC-2(3)"})
+    return flagged, unchecked
+
+
 def show(title, items):
     print(f"{title}: {len(items)}")
     for item in items:
@@ -116,21 +159,29 @@ def show(title, items):
 
 
 def main(args):
-    if len(args) != 1:
-        print("Usage: python checks.py review.db")
-        return 2
+    parser = argparse.ArgumentParser(description="Flag accounts that need a reviewer.")
+    parser.add_argument("database")
+    parser.add_argument("--days", type=int, default=90,
+                        help="flag accounts unused for more than this (default 90)")
+    options = parser.parse_args(args)
+    if options.days < 1:
+        parser.error("--days must be 1 or more")
     try:
-        leavers, unmatched = find_leavers(args[0])
-        no_owner = find_no_owner(args[0])
+        leavers, unmatched = find_leavers(options.database)
+        no_owner = find_no_owner(options.database)
+        unused, bad_dates = find_unused(options.database, options.days)
     except (CheckError, sqlite3.Error) as error:
         print(f"CANNOT CHECK: {error}")
         return 2
     show("LEAVERS WITH ACCOUNTS (AC-2)", leavers)
     show("NO KNOWN OWNER (AC-2)", no_owner)
-    if unmatched:
-        print(f"RESULT: INCOMPLETE. Leaver status is unknown for {len(unmatched)} account(s).")
+    show(f"UNUSED OVER {options.days} DAYS (AC-2(3))", unused)
+    show("USE NOT CHECKED, bad date", bad_dates)
+    if unmatched or bad_dates:
+        print(f"RESULT: INCOMPLETE. Unchecked: {len(unmatched)} for leaver status, "
+              f"{len(bad_dates)} for use.")
         return 1
-    print("RESULT: every person account was checked")
+    print("RESULT: every account was checked")
     return 0
 
 

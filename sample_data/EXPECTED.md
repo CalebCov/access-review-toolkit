@@ -1,6 +1,6 @@
 # What the tool should find
 
-All data here is made up. Review date: 2026-12-13. Unused means more than 120 days.
+All data here is made up. Review date: 2026-12-13. Unused means more than 90 days.
 
 | File | Account | Expected result |
 |---|---|---|
@@ -12,7 +12,7 @@ All data here is made up. Review date: 2026-12-13. Unused means more than 120 da
 | crm | svc_report | No owner |
 | crm | svc_sync | Owner has left |
 | payroll | fpilot | No last-login date |
-| payroll | gtrial | Duplicate row; exactly 120 days, so not unused |
+| payroll | gtrial | Duplicate row; 120 days idle, so unused |
 | payroll | hdraft | Unused, employee on leave |
 | payroll | btest | Leaver with active account |
 | payroll | ghost | Employee not in HR list |
