@@ -1,0 +1,6 @@
+{
+  "file": "payroll_access.csv",
+  "source_system": "Made-up Payroll",
+  "export_date": "2026-12-13",
+  "expected_rows": 8
+}

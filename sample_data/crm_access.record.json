@@ -1,0 +1,6 @@
+{
+  "file": "crm_access.csv",
+  "source_system": "Made-up CRM",
+  "export_date": "2026-12-13",
+  "expected_rows": 9
+}
