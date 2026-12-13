@@ -2,5 +2,16 @@
   "file": "payroll_access.csv",
   "source_system": "Made-up Payroll",
   "export_date": "2026-12-13",
-  "expected_rows": 8
+  "expected_rows": 8,
+  "kind": "access",
+  "date_format": "%m/%d/%Y",
+  "columns": {
+    "account": "Login",
+    "employee_id": "EmpNo",
+    "account_type": "Type",
+    "owner_id": "Owner",
+    "role": "Entitlement",
+    "last_login": "LastSeen",
+    "status": "AccountStatus"
+  }
 }

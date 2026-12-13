@@ -2,5 +2,14 @@
   "file": "hr_list.csv",
   "source_system": "Made-up HR",
   "export_date": "2026-12-13",
-  "expected_rows": 9
+  "expected_rows": 9,
+  "kind": "hr",
+  "date_format": "%Y-%m-%d",
+  "columns": {
+    "employee_id": "employee_id",
+    "name": "name",
+    "job_title": "job_title",
+    "status": "status",
+    "termination_date": "termination_date"
+  }
 }

@@ -2,5 +2,16 @@
   "file": "crm_access.csv",
   "source_system": "Made-up CRM",
   "export_date": "2026-12-13",
-  "expected_rows": 9
+  "expected_rows": 9,
+  "kind": "access",
+  "date_format": "%Y-%m-%d",
+  "columns": {
+    "account": "account",
+    "employee_id": "employee_id",
+    "account_type": "account_type",
+    "owner_id": "owner_id",
+    "role": "role",
+    "last_login": "last_login",
+    "status": "status"
+  }
 }
