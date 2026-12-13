@@ -1,0 +1,10 @@
+employee_id,name,job_title,status,termination_date
+E001,Alex Sample,IT Engineer,active,
+E002,Bea Test,Sales Rep,terminated,2026-10-31
+E003,Cal Demo,Sales Rep,active,
+E004,Dee Mock,Sales Rep,active,
+E005,Eli Fake,Sales Rep,terminated,2026-09-15
+E006,Fay Pilot,Payroll Analyst,active,
+E007,Gus Trial,Payroll Analyst,active,
+E008,Hal Draft,Payroll Analyst,leave,
+E009,Ida Probe,Sales Rep,active,

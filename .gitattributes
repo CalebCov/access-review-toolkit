@@ -1,0 +1,2 @@
+# Keep CSV bytes unchanged so file fingerprints match on every computer
+*.csv -text

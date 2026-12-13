@@ -1,0 +1,9 @@
+Login,EmpNo,Type,Owner,Entitlement,LastSeen,AccountStatus
+fpilot,E006,person,,payroll_user,,Active
+gtrial,E007,person,,payroll_user,08/15/2026,Active
+hdraft,E008,person,,payroll_user,05/02/2026,Active
+btest,E002,person,,payroll_user,10/29/2026,Active
+ghost,E999,person,,payroll_admin,12/01/2026,Active
+fpilot2,E006,person,,x'; DROP TABLE accounts;--,13/45/2026,Active
+gtrial,E007,person,,payroll_user,08/15/2026,Active
+svc_payfile,,system,E006,payroll_service,06/30/2026,Active

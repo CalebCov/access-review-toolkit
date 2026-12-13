@@ -1,0 +1,10 @@
+account,employee_id,account_type,owner_id,role,last_login,status
+asample,E001,person,,crm_user,2026-12-01,active
+btest,E002,person,,crm_user,2026-10-30,active
+cdemo,E003,person,,crm_user,2026-07-01,active
+dmock,E004,person,,crm_admin,2026-12-10,active
+efake,E005,person,,crm_user,2026-09-14,disabled
+iprobe,E009,person,,=1+1,2026-12-11,active
+svc_backup,,system,E001,crm_service,2026-12-12,active
+svc_report,,system,,crm_service,2026-12-12,active
+svc_sync,,system,E002,crm_service,2026-12-12,active
