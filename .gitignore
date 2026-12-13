@@ -1,0 +1,16 @@
+# Databases and reports can hold account data
+*.db
+*.db-*
+*.sqlite*
+reports/
+
+# Keep access lists out, except made-up samples
+*.csv
+*.xls*
+!sample_data/*.csv
+
+# Secrets
+.env
+
+# Python leftovers
+__pycache__/
