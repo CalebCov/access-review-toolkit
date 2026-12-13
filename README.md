@@ -2,7 +2,7 @@
 
 Checks who has access to what and flags accounts a person should review.
 
-**Status:** early build. Completeness check, loading and leaver check work.
+**Status:** early build. Completeness check, loading, leaver and owner checks work.
 
 ## Problem
 Manual spreadsheet access reviews are slow, and risky accounts get missed.
