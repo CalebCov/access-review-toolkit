@@ -6,6 +6,8 @@ from pathlib import Path
 
 from completeness import CheckError
 
+DEFAULT_DAYS = 90  # PCI DSS 8.2.6
+
 # Anything not clearly a system account or disabled is checked, so bad data can't hide
 LEAVERS = """
 SELECT a.source_system, a.line, a.account, a.status, a.last_login,
@@ -161,8 +163,8 @@ def show(title, items):
 def main(args):
     parser = argparse.ArgumentParser(description="Flag accounts that need a reviewer.")
     parser.add_argument("database")
-    parser.add_argument("--days", type=int, default=90,
-                        help="flag accounts unused for more than this (default 90)")
+    parser.add_argument("--days", type=int, default=DEFAULT_DAYS,
+                        help="flag accounts unused for more than this many days")
     options = parser.parse_args(args)
     if options.days < 1:
         parser.error("--days must be 1 or more")
