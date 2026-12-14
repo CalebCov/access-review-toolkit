@@ -21,3 +21,6 @@ Manual spreadsheet access reviews are slow, and risky accounts get missed.
 Designed from real-world IAM experience. I set the requirements and
 security rules, and use AI to code faster. I review and test every
 change myself.
+
+## Walkthrough
+How it works and why: [docs/walkthrough.md](docs/walkthrough.md)
